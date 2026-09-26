@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aurum Studio — Theme Documentation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300&family=DM+Sans:wght@300;400;500&display=swap">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #080808;
+    --bg1: #0f0f0f;
+    --bg2: #161616;
+    --border: rgba(237,232,224,0.07);
+    --text: #ede8e0;
+    --muted: #7a746c;
+    --gold: #c8a96e;
+    --gold-dim: rgba(200,169,110,0.12);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    font-size: 15px;
+    line-height: 1.7;
+  }
+
+  /* NAV */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(8,8,8,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 clamp(1.5rem, 5vw, 4rem);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 60px;
+  }
+  .nav-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 300;
+    font-size: 1.3rem;
+    letter-spacing: 0.2em;
+    color: var(--gold);
+    text-decoration: none;
+  }
+  .nav-links {
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+  }
+  .nav-links a {
+    font-size: 0.75rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--gold); }
+
+  /* HERO */
+  .hero {
+    padding: clamp(4rem, 10vw, 8rem) clamp(1.5rem, 5vw, 4rem);
+    border-bottom: 1px solid var(--border);
+    max-width: 760px;
+    margin: 0 auto;
+  }
+  .hero-label {
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    display: block;
+    margin-bottom: 1.5rem;
+  }
+  .hero h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 300;
+    font-size: clamp(2.4rem, 5vw, 3.8rem);
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    margin-bottom: 1.5rem;
+  }
+  .hero h1 em {
+    font-style: italic;
+    color: var(--gold);
+  }
+  .hero p {
+    color: var(--muted);
+    font-size: 1rem;
+    max-width: 520px;
+  }
+
+  /* LAYOUT */
+  .wrapper {
+    display: grid;
+    grid-template-columns: 220px 1fr;
+    max-width: 1100px;
+    margin: 0 auto;
+    min-height: 100vh;
+  }
+
+  /* SIDEBAR */
+  .sidebar {
+    border-right: 1px solid var(--border);
+    padding: 3rem 2rem;
+    position: sticky;
+    top: 60px;
+    height: calc(100vh - 60px);
+    overflow-y: auto;
+  }
+  .sidebar-section { margin-bottom: 2rem; }
+  .sidebar-title {
+    font-size: 0.65rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 0.75rem;
+  }
+  .sidebar ul { list-style: none; }
+  .sidebar ul li a {
+    display: block;
+    padding: 0.3rem 0;
+    font-size: 0.85rem;
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .sidebar ul li a:hover { color: var(--gold); }
+
+  /* CONTENT */
+  .content {
+    padding: 3rem clamp(2rem, 5vw, 4rem);
+  }
+
+  section[id] { padding-top: 1rem; margin-bottom: 4rem; }
+
+  h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 300;
+    font-size: 2rem;
+    letter-spacing: -0.01em;
+    margin-bottom: 1.5rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--border);
+  }
+  h3 {
+    font-size: 0.8rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin: 2rem 0 0.75rem;
+  }
+  p { color: var(--muted); margin-bottom: 1rem; max-width: 600px; }
+  p strong { color: var(--text); font-weight: 500; }
+
+  /* STEPS */
+  .steps { counter-reset: step; list-style: none; margin: 1rem 0 1.5rem; }
+  .steps li {
+    counter-increment: step;
+    display: flex;
+    gap: 1rem;
+    align-items: flex-start;
+    padding: 1rem 0;
+    border-bottom: 1px solid var(--border);
+    color: var(--muted);
+    font-size: 0.9rem;
+  }
+  .steps li::before {
+    content: counter(step, decimal-leading-zero);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.2rem;
+    color: var(--gold);
+    flex-shrink: 0;
+    width: 2rem;
+  }
+  .steps li strong { color: var(--text); display: block; margin-bottom: 0.2rem; }
+
+  /* GRID */
+  .feature-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    margin: 1.5rem 0;
+  }
+  .feature-card {
+    background: var(--bg1);
+    padding: 1.5rem;
+  }
+  .feature-card__icon {
+    color: var(--gold);
+    font-size: 1rem;
+    margin-bottom: 0.75rem;
+    display: block;
+  }
+  .feature-card__title {
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--text);
+    margin-bottom: 0.4rem;
+    letter-spacing: 0;
+    text-transform: none;
+  }
+  .feature-card p {
+    font-size: 0.8rem;
+    margin: 0;
+  }
+
+  /* SECTION TABLE */
+  .section-table { width: 100%; border-collapse: collapse; margin: 1.5rem 0; font-size: 0.85rem; }
+  .section-table th {
+    text-align: left;
+    padding: 0.6rem 1rem;
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+    border-bottom: 1px solid var(--border);
+  }
+  .section-table td {
+    padding: 0.75rem 1rem;
+    border-bottom: 1px solid var(--border);
+    color: var(--muted);
+    vertical-align: top;
+  }
+  .section-table td:first-child { color: var(--text); font-weight: 400; }
+  .section-table tr:last-child td { border-bottom: none; }
+
+  /* CODE */
+  code {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    padding: 0.15em 0.5em;
+    border-radius: 2px;
+    font-size: 0.82rem;
+    color: var(--gold);
+    font-family: 'SF Mono', monospace;
+  }
+
+  /* CALLOUT */
+  .callout {
+    background: var(--gold-dim);
+    border-left: 2px solid var(--gold);
+    padding: 1rem 1.25rem;
+    margin: 1.5rem 0;
+    border-radius: 0 2px 2px 0;
+  }
+  .callout p { color: var(--text); margin: 0; font-size: 0.88rem; }
+
+  /* SUPPORT */
+  .support-card {
+    background: var(--bg1);
+    border: 1px solid var(--border);
+    padding: 2rem;
+    display: flex;
+    gap: 2rem;
+    align-items: flex-start;
+    margin-top: 1.5rem;
+  }
+  .support-card__icon { font-size: 1.5rem; flex-shrink: 0; }
+  .support-card__title { color: var(--text); font-weight: 500; margin-bottom: 0.25rem; font-size: 0.95rem; }
+  .support-card p { margin: 0; font-size: 0.85rem; }
+  .support-card a { color: var(--gold); }
+
+  @media (max-width: 768px) {
+    .wrapper { grid-template-columns: 1fr; }
+    .sidebar { display: none; }
+    .nav-links { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#" class="nav-logo">AURUM</a>
+  <ul class="nav-links">
+    <li><a href="#getting-started">Setup</a></li>
+    <li><a href="#sections">Sections</a></li>
+    <li><a href="#customizer">Customizer</a></li>
+    <li><a href="#support">Support</a></li>
+  </ul>
+</nav>
+
+<div class="hero">
+  <span class="hero-label">Documentation</span>
+  <h1>Aurum Studio<br><em>Theme Guide</em></h1>
+  <p>Everything you need to set up, configure, and get the most out of the Aurum Studio Shopify theme.</p>
+</div>
+
+<div class="wrapper">
+  <aside class="sidebar">
+    <div class="sidebar-section">
+      <p class="sidebar-title">Getting Started</p>
+      <ul>
+        <li><a href="#getting-started">Installation</a></li>
+        <li><a href="#initial-setup">Initial Setup</a></li>
+        <li><a href="#navigation">Navigation</a></li>
+      </ul>
+    </div>
+    <div class="sidebar-section">
+      <p class="sidebar-title">Sections</p>
+      <ul>
+        <li><a href="#sections">All Sections</a></li>
+        <li><a href="#homepage">Homepage</a></li>
+        <li><a href="#product">Product Page</a></li>
+        <li><a href="#collection">Collection Page</a></li>
+      </ul>
+    </div>
+    <div class="sidebar-section">
+      <p class="sidebar-title">Features</p>
+      <ul>
+        <li><a href="#customizer">Customizer</a></li>
+        <li><a href="#cart">Cart & Drawer</a></li>
+        <li><a href="#performance">Performance</a></li>
+      </ul>
+    </div>
+    <div class="sidebar-section">
+      <p class="sidebar-title">Help</p>
+      <ul>
+        <li><a href="#support">Support</a></li>
+        <li><a href="#faq">FAQ</a></li>
+      </ul>
+    </div>
+  </aside>
+
+  <main class="content">
+
+    <section id="getting-started">
+      <h2>Getting Started</h2>
+      <p>Aurum Studio is a dark luxury Shopify theme built for premium fashion brands. Follow these steps to get up and running in under 10 minutes.</p>
+
+      <h3>Installation</h3>
+      <ol class="steps">
+        <li><strong>Upload the theme</strong>Go to Shopify Admin → Online Store → Themes → Add theme → Upload zip file. Select the <code>aurum-studio.zip</code> file.</li>
+        <li><strong>Preview before publishing</strong>Click "Preview" to review the theme on your store before making it live.</li>
+        <li><strong>Publish</strong>When ready, click "Publish" to make Aurum Studio your active theme.</li>
+      </ol>
+
+      <h3 id="initial-setup">Initial Setup</h3>
+      <ol class="steps">
+        <li><strong>Set up navigation</strong>Admin → Navigation → Create a "Main Menu" with links to Home, Collections, About, Contact, and Journal.</li>
+        <li><strong>Add footer menus</strong>Create "Footer Collections" and "Footer Info" menus — assign them in the Footer section settings.</li>
+        <li><strong>Add policies</strong>Admin → Settings → Policies — add Privacy, Refund, and Terms of Service. They auto-appear in the footer.</li>
+        <li><strong>Create pages</strong>Admin → Online Store → Pages — create "About" and "Contact" pages and assign their templates.</li>
+        <li><strong>Set up blog</strong>Admin → Online Store → Blog posts → Manage blogs → Create "News" blog (used as Journal).</li>
+      </ol>
+
+      <h3 id="navigation">Navigation Menus Required</h3>
+      <table class="section-table">
+        <thead><tr><th>Menu handle</th><th>Used in</th></tr></thead>
+        <tbody>
+          <tr><td><code>main-menu</code></td><td>Header navigation</td></tr>
+          <tr><td><code>footer-collection</code></td><td>Footer column 1</td></tr>
+          <tr><td><code>footer</code></td><td>Footer column 2</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="sections">
+      <h2>Sections Overview</h2>
+      <p>Every section in Aurum Studio is fully editable from the Shopify Customizer — no code required.</p>
+
+      <h3 id="homepage">Homepage Sections</h3>
+      <table class="section-table">
+        <thead><tr><th>Section</th><th>Key settings</th></tr></thead>
+        <tbody>
+          <tr><td>Hero</td><td>Background image, overlay opacity, height, title lines, CTAs, stats, badge text, ticker text</td></tr>
+          <tr><td>Featured Collection</td><td>Collection picker, product count, columns (3/4), quick add toggle, view all URL</td></tr>
+          <tr><td>Brand Marquee</td><td>Marquee text, scroll speed, font style, pause on hover</td></tr>
+          <tr><td>Press Strip</td><td>Publication blocks — name, logo image, link</td></tr>
+          <tr><td>Lookbook</td><td>3 image pickers, CTA, description toggle</td></tr>
+          <tr><td>Editorial Grid</td><td>Up to 6 image blocks, caption style (overlay/below), CTA toggle</td></tr>
+          <tr><td>Brand Story</td><td>Image, image position (left/right), accent card number/label/quote, body text, CTA</td></tr>
+          <tr><td>Testimonials</td><td>Per-block star rating, show/hide stars and location, columns (2/3)</td></tr>
+        </tbody>
+      </table>
+
+      <h3 id="product">Product Page</h3>
+      <table class="section-table">
+        <thead><tr><th>Setting</th><th>What it does</th></tr></thead>
+        <tbody>
+          <tr><td>Media size</td><td>Gallery column width — Small (40%), Medium (50%), Large (60%)</td></tr>
+          <tr><td>Enable zoom</td><td>Mousemove zoom on product images</td></tr>
+          <tr><td>Trust badges</td><td>Show/hide + custom text for all 3 badges</td></tr>
+          <tr><td>Size guide</td><td>Show/hide size guide link and modal</td></tr>
+          <tr><td>Show reviews</td><td>Toggle Judge.me reviews widget</td></tr>
+          <tr><td>Related products</td><td>Show/hide, count (2–6)</td></tr>
+          <tr><td>Recently viewed</td><td>Show/hide localStorage-based history</td></tr>
+        </tbody>
+      </table>
+
+      <h3 id="collection">Collection Page</h3>
+      <table class="section-table">
+        <thead><tr><th>Setting</th><th>What it does</th></tr></thead>
+        <tbody>
+          <tr><td>Hero image</td><td>Full-width banner image per collection</td></tr>
+          <tr><td>Hero overlay opacity</td><td>Darkness of the overlay (0–90%)</td></tr>
+          <tr><td>Products per row</td><td>2, 3, or 4 columns on desktop</td></tr>
+          <tr><td>Products per page</td><td>6 to 24 (load more pagination)</td></tr>
+          <tr><td>Show filters</td><td>Toggle tag filter pills</td></tr>
+          <tr><td>Show sort</td><td>Toggle sort dropdown</td></tr>
+          <tr><td>Grid/list toggle</td><td>Show/hide view switcher</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="customizer">
+      <h2>Customizer Guide</h2>
+      <p>All visual settings are controlled from the Shopify Theme Customizer — no code editing needed.</p>
+
+      <h3>Accessing the Customizer</h3>
+      <ol class="steps">
+        <li><strong>Open Customizer</strong>Admin → Online Store → Themes → Aurum Studio → Customize</li>
+        <li><strong>Select a page</strong>Use the dropdown at the top to switch between homepage, product, collection, etc.</li>
+        <li><strong>Edit sections</strong>Click any section in the left sidebar to expand its settings.</li>
+        <li><strong>Save</strong>Click Save in the top right. Changes apply instantly to your live store.</li>
+      </ol>
+
+      <div class="callout">
+        <p>Changes made in the Customizer are saved separately from theme code. Always click <strong>Save</strong> in the Customizer before pushing any code updates.</p>
+      </div>
+
+      <h3>Global Theme Settings</h3>
+      <table class="section-table">
+        <thead><tr><th>Setting group</th><th>What you can control</th></tr></thead>
+        <tbody>
+          <tr><td>SEO & Social</td><td>Default OG share image, Twitter handle, Instagram URL</td></tr>
+          <tr><td>Cart</td><td>Free shipping threshold (₹0–₹9500) — controls progress bar in cart drawer and cart page</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="cart">
+      <h2>Cart & Drawer</h2>
+
+      <div class="feature-grid">
+        <div class="feature-card">
+          <span class="feature-card__icon">✦</span>
+          <p class="feature-card__title">Slide-in Cart Drawer</p>
+          <p>Opens on cart icon click or after adding any product. Closes on overlay click or Escape key.</p>
+        </div>
+        <div class="feature-card">
+          <span class="feature-card__icon">◈</span>
+          <p class="feature-card__title">Free Shipping Bar</p>
+          <p>Gold progress bar showing how much more to spend for free shipping. Threshold set in Theme Settings → Cart.</p>
+        </div>
+        <div class="feature-card">
+          <span class="feature-card__icon">◇</span>
+          <p class="feature-card__title">Fly-to-Cart Animation</p>
+          <p>A gold dot animates from the product to the cart icon on every add-to-cart action.</p>
+        </div>
+        <div class="feature-card">
+          <span class="feature-card__icon">✧</span>
+          <p class="feature-card__title">Stock-aware Qty</p>
+          <p>Quantity buttons disable at inventory limits. Sold-out variants are clearly marked and unselectable.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="performance">
+      <h2>Performance</h2>
+      <p>Aurum Studio is built with performance in mind.</p>
+
+      <div class="feature-grid">
+        <div class="feature-card">
+          <span class="feature-card__icon">✦</span>
+          <p class="feature-card__title">Non-blocking Fonts</p>
+          <p>Google Fonts load with <code>media="print"</code> swap — zero render blocking.</p>
+        </div>
+        <div class="feature-card">
+          <span class="feature-card__icon">◈</span>
+          <p class="feature-card__title">CSS & JS Preload</p>
+          <p>Critical assets preloaded in <code>&lt;head&gt;</code> for faster first paint.</p>
+        </div>
+        <div class="feature-card">
+          <span class="feature-card__icon">◇</span>
+          <p class="feature-card__title">Lazy Images</p>
+          <p>All below-the-fold images lazy load. Hero image loads with <code>fetchpriority="high"</code>.</p>
+        </div>
+        <div class="feature-card">
+          <span class="feature-card__icon">✧</span>
+          <p class="feature-card__title">Reduced Motion</p>
+          <p>Respects <code>prefers-reduced-motion</code> — all animations disabled for users who prefer it.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq">
+      <h2>FAQ</h2>
+
+      <h3>How do I change the free shipping threshold?</h3>
+      <p>Customizer → Theme Settings → Cart → Free Shipping Threshold. This controls the progress bar in both the cart drawer and the cart page.</p>
+
+      <h3>How do I add a blog / journal?</h3>
+      <p>Admin → Online Store → Blog posts → Manage blogs → Create a blog named "News". Add articles and set them to Visible. The Journal link in your navigation should point to <code>/blogs/news</code>.</p>
+
+      <h3>How do I set up Judge.me reviews?</h3>
+      <p>Install the Judge.me app from the Shopify App Store. Enable the embed and the review widget will automatically appear on product pages. The product page has a "Show Reviews" toggle in its section settings.</p>
+
+      <h3>Can I change the gold accent color?</h3>
+      <p>The gold color (<code>#c8a96e</code>) is defined as a CSS variable in <code>base.css</code>. You can update <code>--c-gold</code> to any color — all gold elements update automatically.</p>
+
+      <h3>How do I add products to the Featured Collection section?</h3>
+      <p>Customizer → Featured Collection section → Collection → pick your collection. Products are pulled automatically. You can control how many show (2–8) with the "Products to Show" slider.</p>
+    </section>
+
+    <section id="support">
+      <h2>Support</h2>
+      <p>Need help? Reach out through any of the channels below.</p>
+
+      <div class="support-card">
+        <span class="support-card__icon">✦</span>
+        <div>
+          <p class="support-card__title">Email Support</p>
+          <p>For theme setup help, bug reports, or customization questions — <a href="mailto:rhythm.ecom11@gmail.com">rhythm.ecom11@gmail.com</a></p>
+        </div>
+      </div>
+
+      <div class="support-card">
+        <span class="support-card__icon">◈</span>
+        <div>
+          <p class="support-card__title">Portfolio & Contact Form</p>
+          <p>Visit <a href="https://rhythmincode.vercel.app" target="_blank">rhythmincode.vercel.app</a> to get in touch or see other work.</p>
+        </div>
+      </div>
+
+      <div class="callout" style="margin-top:2rem;">
+        <p>Response time is typically within 24–48 hours on business days.</p>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+</body>
+</html>
