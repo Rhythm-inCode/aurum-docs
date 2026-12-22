@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Oddleaf sparkling tea</title>
+<meta name="claude:search" content="Concept storefront for a fictional sparkling tea brand. A 3D carousel of six cans can be dragged, swiped or stepped with arrows while the page colour and curved lettering change per flavour. Includes flavour details, a build-your-own 12 pack and a working demo cart. Interactive 3D product hero, ecommerce landing page.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700&family=Shrikhand&display=swap">
+<style>
+:root{color-scheme:light;--bg:#ffd9b8;--disc:#e8481c;--lite:#ffd08a;--ink:#2a0f14;--paper:#fffaf2}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.logo{font-family:Shrikhand,Georgia,serif;font-weight:400;line-height:1.05;margin:0;text-wrap:balance}
+h2{font-size:clamp(32px,4.6vw,52px)}p{margin:0}
+button{font:600 16px Figtree,system-ui,sans-serif;color:inherit;cursor:pointer;border:0;min-height:44px}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.band{padding:clamp(48px,7vw,96px) max(5vw,16px)}.in{max-width:1240px;margin:auto}
+.pill{white-space:nowrap;background:var(--ink);color:#fff;border-radius:99px;padding:0 24px}
+.pill:disabled{opacity:.45;cursor:default}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{position:relative;height:100svh;min-height:600px;max-height:1000px;overflow:hidden;background:var(--bg);transition:background .7s}
+.hero nav{position:absolute;z-index:4;inset:0 0 auto;display:flex;align-items:center;justify-content:space-between;padding:14px max(3vw,16px)}
+.logo{font-size:30px;color:var(--ink);text-decoration:none}
+nav .links{display:flex;gap:26px}nav .links a{color:inherit;font-weight:600;text-decoration:none;padding:10px 0}
+.hero h1{position:absolute;z-index:1;top:clamp(74px,11vh,104px);left:16px;right:16px;text-align:center;font-size:clamp(32px,4.4vw,52px)}
+.disc{position:absolute;left:50%;top:36%;width:max(88vh,64vw);aspect-ratio:1;transform:translateX(-50%);border-radius:50%;background:var(--disc);transition:background .7s}
+.disc svg{width:100%;height:100%;display:block;will-change:transform}
+.disc text{word-spacing:.12em;font:400 64px Shrikhand,Georgia,serif;fill:var(--lite);transition:fill .7s}
+#gl{position:absolute;inset:0;width:100%;height:100%;z-index:2;cursor:grab;touch-action:pan-y}
+#gl:active{cursor:grabbing}
+.buy{position:absolute;z-index:3;left:max(3vw,16px);right:max(3vw,16px);bottom:22px;display:flex;align-items:end;justify-content:space-between;gap:16px;pointer-events:none}
+.buy>*{pointer-events:auto}
+.card{background:var(--paper);border-radius:22px;padding:16px 16px 16px 22px;display:flex;align-items:center;gap:22px}
+.card strong{display:block;font:400 24px/1.1 Shrikhand,Georgia,serif}
+.arrows{display:flex;gap:8px}.arrows button{width:52px;height:52px;border-radius:50%;background:var(--paper);display:grid;place-items:center}
+@media(max-width:640px){nav .links{display:none}.buy{bottom:14px;flex-direction:column-reverse;align-items:stretch}.arrows{justify-content:center}.card{justify-content:space-between;gap:12px}.card strong{font-size:20px}.disc{top:40%}}
+</style>
+<header class="hero" id="top">
+  <nav><a class="logo" href="#top">Oddleaf</a>
+    <div class="links"><a href="#taste">Flavours</a><a href="#box">Build a box</a><a href="#faq">Questions</a></div>
+    <button class="pill" id="openCart">Cart <span id="count">0</span></button></nav>
+  <h1>Real tea, badly behaved</h1>
+  <div class="disc" aria-hidden="true"><svg id="ring" viewBox="0 0 1000 1000"><defs><path id="c" d="M500 88a412 412 0 1 1-.1 0"/></defs><text><textPath href="#c" textLength="2560">Brewed slow, bubbled fast, drunk cold. Brewed slow, bubbled fast, drunk cold.&#160;</textPath></text></svg></div>
+  <canvas id="gl" tabindex="0" role="group" aria-label="Flavour carousel. Drag, or use the left and right arrow keys."></canvas>
+  <div class="buy">
+    <div class="card"><div aria-live="polite"><strong id="name">Blood orange oolong</strong><span id="note">12 cans, $36</span></div><button class="pill" id="add">Add to cart</button></div>
+    <div class="arrows"><button id="prev" aria-label="Previous flavour"><svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4 7 11l7 7"/></svg></button><button id="next" aria-label="Next flavour"><svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m8 4 7 7-7 7"/></svg></button></div>
+  </div>
+</header>
+
+<style>
+#taste{background:var(--disc);color:#fff;transition:background .7s}
+#taste .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,5vw,80px);align-items:center}
+#fruit{width:100%;max-width:520px;aspect-ratio:1;display:block;margin:auto}
+#taste p{font-size:18px;max-width:34em;margin:16px 0 28px}
+.bar{display:grid;grid-template-columns:92px minmax(0,1fr) 74px;gap:14px;align-items:center;margin:14px 0;font-weight:600}
+.bar i{height:18px;border-radius:9px;background:#0003;overflow:hidden}.bar b{display:block;height:100%;border-radius:9px;background:var(--lite);transition:width .7s cubic-bezier(.2,.8,.2,1),background .7s}
+.bar span:last-child{text-align:right}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px}.chips button{background:#0003;color:#fff;border-radius:99px;padding:0 16px}.chips [aria-pressed=true]{background:#fff;color:var(--ink)}
+@media(max-width:700px){#taste .in{grid-template-columns:minmax(0,1fr)}#fruit{max-width:280px}}
+</style>
+<section class="band" id="taste"><div class="in">
+  <canvas id="fruit" width="900" height="900" aria-hidden="true"></canvas>
+  <div><h2 id="tname">Blood orange oolong</h2><p id="desc"></p><div id="bars"></div><div class="chips" id="chips"></div></div>
+</div></section>
+
+<style>
+#box .in{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+#box .head{grid-column:1/-1}#box .head p{margin-top:10px;font-size:18px}
+#picks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.pick{border-radius:22px;padding:14px;text-align:center;display:flex;flex-direction:column}
+.pick img{width:100%;height:200px;object-fit:contain}
+.pick h3{font-size:19px;margin:8px 0 12px;flex:1}
+.step{display:flex;align-items:center;justify-content:space-between;background:var(--paper);border-radius:99px}
+.step button{width:44px;background:none;font-size:22px}
+.tray{background:var(--ink);color:#fff;border-radius:28px;padding:24px;position:sticky;top:20px}
+#slots{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:0 0 20px}
+#slots button{aspect-ratio:1;border-radius:50%;padding:0;min-height:0;background:#ffffff14;border:2px dashed #ffffff40}
+#slots .on{border:5px solid #dfe3e6;box-shadow:inset 0 0 0 3px #0002;animation:pop .35s cubic-bezier(.2,1.6,.4,1)}
+@keyframes pop{from{transform:scale(.5)}}
+.tray .row{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px;font-weight:600}
+.tray .pill{background:#fff;color:var(--ink);width:100%}#mix{background:none;text-decoration:underline;padding:0}
+@media(max-width:860px){#box .in{grid-template-columns:minmax(0,1fr)}.tray{position:static}}
+@media(max-width:560px){#picks{grid-template-columns:repeat(2,minmax(0,1fr))}.pick img{height:160px}}
+</style>
+<section class="band" id="box"><div class="in">
+  <div class="head"><h2>Pick your own twelve</h2><p>Any mix of flavours, $36 a box. Tap a can in the tray to take it out.</p></div>
+  <div id="picks"></div>
+  <div class="tray"><div id="slots"></div><div class="row"><span id="left"></span><button id="mix">Fill it for me</button></div><button class="pill" id="addBox" disabled>Add box to cart</button></div>
+</div></section>
+
+<style>
+#faq{background:var(--bg);transition:background .7s}
+#faq .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:clamp(20px,5vw,80px)}
+details{border-bottom:2px solid var(--ink)}summary{font-weight:700;font-size:19px;padding:18px 0;cursor:pointer}details p{padding:0 0 20px;max-width:60ch}
+footer{background:var(--ink);color:#fff}footer .in{display:flex;flex-wrap:wrap;gap:20px 40px;justify-content:space-between;align-items:end}
+footer .logo{font-size:clamp(56px,13vw,150px);color:var(--lite);transition:color .7s}
+@media(max-width:700px){#faq .in{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="faq"><div class="in"><h2>Fair questions</h2><div>
+  <details open><summary>Is there caffeine in it?</summary><p>Yes, because it starts as real brewed tea. The bars above show how much is in each flavour, from 15 mg to 45 mg a can.</p></details>
+  <details><summary>How sweet is it?</summary><p>Less than a soft drink. The sweetness comes from fruit juice, with 4 to 8 g of sugar a can.</p></details>
+  <details><summary>Does it need to stay in the fridge?</summary><p>No. Keep the box somewhere cool and dark, then chill the cans for a few hours before you open them.</p></details>
+  <details><summary>Can I change the mix later?</summary><p>Every box is built fresh, so choose a different twelve each time you order.</p></details>
+</div></div></section>
+<footer class="band"><div class="in"><div class="logo">Oddleaf</div><p>Concept store designed and built by Rhythm.<br>The brand, products and prices are fictional.</p></div></footer>
+
+<style>
+dialog{margin:0 0 0 auto;height:100%;max-height:none;width:min(420px,100%);max-width:none;border:0;padding:22px;background:var(--paper);color:var(--ink)}
+dialog[open]{display:flex;flex-direction:column;animation:slide .3s ease-out}dialog::backdrop{background:#2a0f1480}
+@keyframes slide{from{transform:translateX(100%)}}
+dialog header{display:flex;justify-content:space-between;align-items:center}dialog header h2{font-size:32px}
+#lines{flex:1;overflow:auto;margin:16px 0}.line{display:flex;gap:14px;align-items:center;padding:12px 0;border-bottom:1px solid #2a0f1426}
+.line img{width:56px;height:84px;object-fit:contain}.line div{flex:1}.line small{display:block;font-size:14px}.line button,.x{background:none;text-decoration:underline}
+.tot{display:flex;justify-content:space-between;font-weight:700;font-size:20px;margin-bottom:14px}
+</style>
+<dialog id="cart" aria-label="Cart"><header><h2>Your cart</h2><button class="x" id="closeCart">Close</button></header><div id="lines"></div><div class="tot"><span>Total</span><span id="total"></span></div><button class="pill" id="pay">Check out</button><p id="payNote" role="status" style="font-size:14px;margin-top:10px"></p></dialog>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+{
+const F=[
+ {n:'Blood orange oolong',s:['Blood','orange'],t:'oolong',bg:'#ffd9b8',disc:'#d93f14',lite:'#ffd08a',can:'#ffbe45',ink:'#7a1608',d:'Roasty oolong with a squeeze of blood orange. Bitter at the edges, bright in the middle.',v:[6,30,4],f:'orange'},
+ {n:'White peach jasmine',s:['White','peach'],t:'jasmine',bg:'#ffe1d6',disc:'#e0694c',lite:'#ffe0b5',can:'#a82a43',ink:'#ffdcc9',d:'Soft, floral and a little dangerous. Jasmine green tea poured over ripe white peach.',v:[7,25,3],f:'peach'},
+ {n:'Sour cherry assam',s:['Sour','cherry'],t:'assam',bg:'#f9ccd2',disc:'#8e1230',lite:'#ff9d9d',can:'#ffb0bb',ink:'#7a0d28',d:'The strong one. Malty assam and cherries sharp enough to make you blink.',v:[5,45,4],f:'cherry'},
+ {n:'Yuzu green tea',s:['Yuzu','green'],t:'sencha',bg:'#fff0a8',disc:'#a86f00',lite:'#ffe569',can:'#14614f',ink:'#ffe569',d:'Grassy sencha and yuzu, with the biggest bubbles we make. Loud and very cold.',v:[4,35,5],f:'yuzu'},
+ {n:'Black fig earl grey',s:['Black','fig'],t:'earl grey',bg:'#e2d3ee',disc:'#4b2160',lite:'#efa6cb',can:'#e597c0',ink:'#431a57',d:'Earl grey after dark. Jammy fig, bergamot and a long dry finish.',v:[8,40,3],f:'fig'},
+ {n:'Watermelon hibiscus',s:['Water','melon'],t:'hibiscus',bg:'#c9ecd0',disc:'#1a6340',lite:'#ffa3a8',can:'#ff6b76',ink:'#fff3e2',d:'Tart hibiscus with a splash of green tea and a whole picnic of watermelon.',v:[6,15,4],f:'melon'}];
+const N=F.length,$=i=>document.getElementById(i),still=matchMedia('(prefers-reduced-motion:reduce)').matches,TAU=Math.PI*2;
+
+/* ---------- fruit drawings, 200 units wide, centred on 0,0 ---------- */
+const E=(g,x,y,a,b,r,c)=>{g.fillStyle=c;g.beginPath();g.ellipse(x,y,a,b,r,0,TAU);g.fill()};
+const leaf=(g,x,y,l,r,c,v)=>{g.save();g.translate(x,y);g.rotate(r);g.fillStyle=c;g.beginPath();g.moveTo(0,0);g.quadraticCurveTo(l*.5,-l*.42,l,0);g.quadraticCurveTo(l*.5,l*.42,0,0);g.fill();g.strokeStyle=v;g.lineWidth=2.5;g.beginPath();g.moveTo(4,0);g.lineTo(l*.85,0);g.stroke();g.restore()};
+const slice=(g,rind,pith,flesh,dark)=>{E(g,0,0,96,96,0,rind);E(g,0,0,86,86,0,pith);for(let i=0;i<10;i++){g.save();g.rotate(i*TAU/10);g.fillStyle=i%2?flesh:dark;g.beginPath();g.moveTo(0,-9);g.quadraticCurveTo(-27,-62,-19,-74);g.quadraticCurveTo(0,-84,19,-74);g.quadraticCurveTo(27,-62,0,-9);g.fill();g.fillStyle='#fff5';g.beginPath();g.ellipse(-7,-58,2.6,9,.2,0,TAU);g.fill();g.restore()}};
+const clip=(g,p,f)=>{g.save();g.beginPath();p();g.clip();f();g.restore()};
+const fruit={
+ orange(g){leaf(g,40,-70,75,-.5,'#2f7a3c','#8fc36a');slice(g,'#f0641e','#ffe6c2','#d3261b','#e8452a')},
+ yuzu(g){leaf(g,20,-78,86,-.35,'#4f9a3a','#c5e07a');leaf(g,-10,-78,66,-2.6,'#3c8231','#c5e07a');slice(g,'#ffc91a','#fffbe0','#ffe04a','#ffd11f')},
+ peach(g){leaf(g,6,-74,84,-.45,'#3f8a4a','#a5d08a');const p=()=>{g.moveTo(0,-72);g.bezierCurveTo(60,-108,112,-40,88,24);g.bezierCurveTo(70,78,26,96,0,92);g.bezierCurveTo(-26,96,-70,78,-88,24);g.bezierCurveTo(-112,-40,-60,-108,0,-72)};clip(g,p,()=>{E(g,0,0,130,130,0,'#ffb27d');E(g,60,40,90,110,.4,'#f98062');E(g,84,56,60,86,.4,'#ec5a55');E(g,-46,-30,20,34,.5,'#ffd9ae')});g.strokeStyle='#d2484a';g.lineWidth=5;g.lineCap='round';g.beginPath();g.moveTo(0,-72);g.bezierCurveTo(-30,-30,-26,30,-4,62);g.stroke()},
+ cherry(g){g.strokeStyle='#3c7a3a';g.lineWidth=7;g.lineCap='round';g.beginPath();g.moveTo(-44,6);g.quadraticCurveTo(-30,-60,24,-92);g.quadraticCurveTo(34,-40,50,16);g.stroke();leaf(g,24,-90,78,.25,'#3f8f45','#a7d383');for(const[x,y]of[[-46,42],[50,50]])clip(g,()=>g.arc(x,y,45,0,TAU),()=>{E(g,x,y,50,50,0,'#c8102e');E(g,x+20,y+18,44,44,0,'#970a26');E(g,x-17,y-17,8,14,.7,'#ff9aa4')})},
+ fig(g){const p=()=>{g.moveTo(0,-98);g.bezierCurveTo(18,-60,92,-20,84,40);g.bezierCurveTo(76,92,30,98,0,98);g.bezierCurveTo(-30,98,-76,92,-84,40);g.bezierCurveTo(-92,-20,-18,-60,0,-98)};clip(g,p,()=>{E(g,0,0,130,130,0,'#4a1a5e');E(g,0,30,72,66,0,'#f6dcc4');E(g,0,34,58,53,0,'#d63a62');E(g,0,38,30,28,0,'#a81d48');for(let i=0;i<46;i++){const a=i*2.4,r=12+i%5*9;E(g,Math.cos(a)*r,36+Math.sin(a)*r*.92,3.4,2,a,'#ffd98a')}})},
+ melon(g){g.rotate(-.25);const w=r=>()=>{g.moveTo(-r,-34);g.arc(0,-34,r,Math.PI,0,true);g.closePath()};clip(g,w(100),()=>E(g,0,0,140,140,0,'#1f7a48'));clip(g,w(90),()=>E(g,0,0,140,140,0,'#e9f6cf'));clip(g,w(81),()=>{E(g,0,0,140,140,0,'#f43f55');E(g,50,10,60,90,.3,'#dd2c47')});for(const[x,y]of[[-46,-14],[-14,-10],[20,-14],[50,-12],[-30,10],[2,16],[34,10],[-8,34]])E(g,x,y,4,7.5,x*.008,'#33111a')}};
+const draw=(g,k,x,y,s,r=0)=>{g.save();g.translate(x,y);g.scale(s,s);g.rotate(r);fruit[k](g);g.restore()};
+
+/* ---------- can label ---------- */
+function label(f){
+ const c=document.createElement('canvas');c.width=2048;c.height=1312;const g=c.getContext('2d');
+ g.fillStyle=f.can;g.fillRect(0,0,2048,1312);
+ for(const cx of[512,1536]){
+  g.save();g.beginPath();g.rect(cx-512,0,1024,1312);g.clip();
+  E(g,cx,1010,455,455,0,f.disc);draw(g,f.f,cx,975,2.75,-.12);
+  g.restore();
+  g.fillStyle=f.ink;g.textAlign='center';
+  g.font='60px Shrikhand,Georgia,serif';g.fillText('Oddleaf',cx,112);
+  g.font='190px Shrikhand,Georgia,serif';g.fillText(f.s[0],cx,305);g.fillText(f.s[1],cx,470);
+  g.save();g.fillStyle=f.lite;const y=1238;g.font='700 46px Figtree,sans-serif';const w=g.measureText('sparkling '+f.t).width+70;g.beginPath();g.moveTo(cx-w/2+38,y-54);g.arc(cx+w/2-38,y-16,38,-Math.PI/2,Math.PI/2);g.arc(cx-w/2+38,y-16,38,Math.PI/2,-Math.PI/2);g.fill();g.fillStyle='#2a0f14';g.fillText('sparkling '+f.t,cx,y);g.restore();
+ }
+ return c}
+
+/* ---------- state ---------- */
+let pos=0,target=0,active=-1,box=[],cart=[];
+try{const s=JSON.parse(localStorage.getItem('oddleaf')||'{}');box=(s.box||[]).filter(i=>F[i]).slice(0,12);cart=(s.cart||[]).filter(l=>l&&l.q>0&&(l.i===-1||F[l.i]))}catch(e){}
+const save=()=>{try{localStorage.setItem('oddleaf',JSON.stringify({box,cart}))}catch(e){}};
+const mod=i=>((i%N)+N)%N;
+let shots=[];
+function setActive(i){
+ if(i===active)return;active=i;const f=F[i],r=document.documentElement.style;
+ r.setProperty('--bg',f.bg);r.setProperty('--disc',f.disc);r.setProperty('--lite',f.lite);
+ $('name').textContent=$('tname').textContent=f.n;$('desc').textContent=f.d;
+ const m=[['Sweetness',f.v[0]/10,f.v[0]+' g'],['Caffeine',f.v[1]/50,f.v[1]+' mg'],['Fizz',f.v[2]/5,f.v[2]+' of 5']];
+ if(!$('bars').children.length)$('bars').innerHTML=m.map(x=>`<div class="bar"><span>${x[0]}</span><i><b></b></i><span></span></div>`).join('');
+ [...$('bars').children].forEach((e,k)=>{e.querySelector('b').style.width=m[k][1]*100+'%';e.lastChild.textContent=m[k][2]});
+ [...$('chips').children].forEach((e,k)=>e.setAttribute('aria-pressed',k===i));
+ const g=$('fruit').getContext('2d');g.clearRect(0,0,900,900);E(g,450,450,445,445,0,f.bg);draw(g,f.f,450,460,3.5)}
+$('chips').innerHTML=F.map((f,i)=>`<button data-i="${i}">${f.n}</button>`).join('');
+let touched=false;
+const go=i=>{touched=true;let d=mod(i-Math.round(target));if(d>N/2)d-=N;target=Math.round(target)+d};
+const step=d=>{touched=true;target=Math.round(target)+d};
+$('chips').onclick=e=>{const b=e.target.closest('button');if(b)go(+b.dataset.i)};
+$('prev').onclick=()=>step(-1);$('next').onclick=()=>step(1);
+
+/* ---------- box and cart ---------- */
+function drawBox(){
+ $('picks').innerHTML=F.map((f,i)=>`<div class="pick" style="background:${f.bg}"><img alt="${f.n} can" src="${shots[i]||''}"><h3>${f.n}</h3><div class="step"><button data-i="${i}" data-d="-1" aria-label="Remove one ${f.n}">−</button><b>${box.filter(x=>x===i).length}</b><button data-i="${i}" data-d="1" aria-label="Add one ${f.n}">+</button></div></div>`).join('');drawTray()}
+function drawTray(){
+ [...$('picks').querySelectorAll('b')].forEach((b,i)=>b.textContent=box.filter(x=>x===i).length);
+ const had=$('slots').querySelectorAll('.on').length;
+ $('slots').innerHTML=Array.from({length:12},(_,k)=>box[k]===undefined?`<button disabled aria-label="Empty slot"></button>`:`<button class="on" data-k="${k}" style="background:${F[box[k]].can};${k<had?'animation:none':''}" aria-label="Take out ${F[box[k]].n}"></button>`).join('');
+ const l=12-box.length;$('left').textContent=l?`${l} to go`:'Box is full';$('addBox').disabled=!!l;$('mix').hidden=!l;save()}
+$('picks').onclick=e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i;if(b.dataset.d>0){if(box.length<12)box.push(i)}else{const k=box.lastIndexOf(i);if(k>=0)box.splice(k,1)}drawTray()};
+$('slots').onclick=e=>{const b=e.target.closest('.on');if(b){box.splice(+b.dataset.k,1);drawTray()}};
+$('mix').onclick=()=>{while(box.length<12)box.push(F.map((_,i)=>[box.filter(x=>x===i).length,i]).sort((a,b)=>a[0]-b[0]||a[1]-b[1])[0][1]);drawTray()};
+function drawCart(){
+ $('count').textContent=cart.reduce((s,l)=>s+l.q,0);$('total').textContent='$'+cart.reduce((s,l)=>s+l.q*36,0);$('pay').disabled=!cart.length;$('payNote').textContent='';
+ $('lines').innerHTML=cart.map((l,k)=>`<div class="line"><img alt="" src="${shots[l.i<0?l.mix[0]:l.i]||''}"><div><b>${l.i<0?'Your own twelve':F[l.i].n}</b><small>${l.i<0?F.map((f,i)=>[l.mix.filter(x=>x===i).length,f.n]).filter(x=>x[0]).map(x=>x.join(' ')).join(', '):'12 cans'}</small><small>${l.q} × $36</small></div><button data-k="${k}">Remove</button></div>`).join('')||'<p>Nothing here yet. Pick a flavour and it will show up.</p>';save()}
+const show=()=>{drawCart();$('cart').showModal()};
+$('add').onclick=()=>{const l=cart.find(l=>l.i===active);l?l.q++:cart.push({i:active,q:1});show()};
+$('addBox').onclick=()=>{cart.push({i:-1,q:1,mix:[...box]});box=[];drawTray();show()};
+$('lines').onclick=e=>{const b=e.target.closest('button');if(b){cart.splice(+b.dataset.k,1);drawCart()}};
+$('openCart').onclick=show;$('closeCart').onclick=()=>$('cart').close();
+$('cart').onclick=e=>{if(e.target===$('cart'))$('cart').close()};
+$('pay').onclick=()=>$('payNote').textContent='This is a concept store, so checkout stops here.';
+
+/* ---------- 3D ---------- */
+function start(){
+ const labels=F.map(label),cv=$('gl');setActive(0);
+ let R;try{R=new THREE.WebGLRenderer({canvas:cv,alpha:true,antialias:true})}catch(e){
+  shots=labels.map(c=>{const o=document.createElement('canvas');o.width=400;o.height=640;o.getContext('2d').drawImage(c,102,0,820,1312,0,0,400,640);return o.toDataURL('image/jpeg',.85)});drawBox();drawCart();
+  const im=new Image();im.alt='';im.style.cssText='position:absolute;z-index:2;left:50%;top:52%;height:46%;transform:translate(-50%,-50%);border-radius:18px';cv.replaceWith(im);
+  setInterval(()=>{const i=mod(Math.round(target));setActive(i);if(im.dataset.i!=i){im.dataset.i=i;im.src=shots[i]}},100);return}
+ R.outputEncoding=THREE.sRGBEncoding;
+ const S=new THREE.Scene(),C=new THREE.PerspectiveCamera(28,1,.1,60);
+ /* studio light: soft boxes painted on a panorama */
+ const e=document.createElement('canvas');e.width=1024;e.height=512;const g=e.getContext('2d'),gr=g.createLinearGradient(0,0,0,512);gr.addColorStop(0,'#fff');gr.addColorStop(.5,'#b9b4b2');gr.addColorStop(1,'#6f6664');g.fillStyle=gr;g.fillRect(0,0,1024,512);
+ g.filter='blur(10px)';g.fillStyle='#fff';g.fillRect(560,70,90,330);g.fillRect(890,60,120,340);g.fillStyle='#2b2422';g.fillRect(480,120,46,300);g.fillRect(1010,120,40,300);g.fillRect(690,150,30,260);
+ const et=new THREE.CanvasTexture(e);et.mapping=THREE.EquirectangularReflectionMapping;et.encoding=THREE.sRGBEncoding;
+ S.environment=new THREE.PMREMGenerator(R).fromEquirectangular(et).texture;
+ const sun=new THREE.DirectionalLight(0xffffff,.55);sun.position.set(-4,5,6);S.add(sun);
+ const V=a=>a.map(p=>new THREE.Vector2(p[0],p[1])),metal=new THREE.MeshStandardMaterial({color:0xe4e6e8,metalness:1,roughness:.24,side:THREE.DoubleSide});
+ const top=new THREE.LatheGeometry(V([[.5,1],[.497,1.03],[.45,1.13],[.428,1.16],[.437,1.178],[.437,1.195],[.425,1.203],[.412,1.19],[.405,1.15],[.38,1.14],[.001,1.14]]),72);
+ const bot=new THREE.LatheGeometry(V([[.001,-1.08],[.3,-1.08],[.36,-1.13],[.39,-1.13],[.45,-1.08],[.497,-1.02],[.5,-1]]),72);
+ const body=new THREE.CylinderGeometry(.5,.5,2,96,1,true),tab=new THREE.TorusGeometry(.09,.022,10,28),aniso=R.capabilities.getMaxAnisotropy();
+ const cans=F.map((f,i)=>{const G=new THREE.Group(),sp=new THREE.Group(),t=new THREE.CanvasTexture(labels[i]);t.encoding=THREE.sRGBEncoding;t.anisotropy=aniso;
+  sp.add(new THREE.Mesh(body,new THREE.MeshStandardMaterial({map:t,metalness:.06,roughness:.3,envMapIntensity:1.05})),new THREE.Mesh(top,metal),new THREE.Mesh(bot,metal));
+  const tb=new THREE.Mesh(tab,metal);tb.rotation.x=Math.PI/2;tb.scale.set(1,1.4,1);tb.position.set(0,1.165,.06);sp.add(tb);sp.rotation.y=-Math.PI/2;G.add(sp);G.sp=sp;S.add(G);return G});
+ /* product shots for the shop, taken with the same cans */
+ R.setPixelRatio(1);R.setSize(360,640,false);C.aspect=360/640;C.position.set(0,.35,5.6);C.lookAt(0,0,0);C.updateProjectionMatrix();
+ cans.forEach(c=>c.visible=false);shots=cans.map(c=>{c.visible=true;c.rotation.z=-.07;R.render(S,C);const u=cv.toDataURL('image/png');c.visible=false;return u});cans.forEach(c=>c.visible=true);
+ drawBox();drawCart();
+ let W=0,H=0,gap=2,mx=0,my=0,sx=0,sy=0,vis=true,drag=null,last=performance.now(),idle=0;
+ const size=()=>{W=cv.clientWidth;H=cv.clientHeight;R.setPixelRatio(Math.min(devicePixelRatio||1,2));R.setSize(W,H,false);C.aspect=W/H;C.position.set(0,.45,W<640?11.4:9.7);C.lookAt(0,W<640?.02:.2,0);C.updateProjectionMatrix();gap=Math.max(1.45,Math.tan(14*Math.PI/180)*C.position.z*C.aspect*.52)};
+ const ro=new ResizeObserver(size);ro.observe(cv);size();
+ const io=new IntersectionObserver(x=>vis=x[0].isIntersecting);io.observe(cv);
+ cv.onpointerdown=e=>{touched=true;drag={x:e.clientX,t:target,v:0,l:e.clientX,m:0};cv.setPointerCapture(e.pointerId)};
+ cv.onpointermove=e=>{mx=e.clientX/W-.5;my=e.clientY/H-.5;if(drag){drag.v=e.clientX-drag.l;drag.l=e.clientX;drag.m=Math.max(drag.m,Math.abs(e.clientX-drag.x));target=drag.t-(e.clientX-drag.x)/(W<640?190:260)}};
+ cv.onpointerup=cv.onpointercancel=e=>{if(!drag)return;if(drag.m<6&&e.type==='pointerup'){const d=Math.round((e.clientX/W-.5)*2/.52);target=Math.round(target)+(W<640?Math.sign(d):d)}else target=Math.round(target-Math.max(-1,Math.min(1,drag.v/22)));drag=null};
+ cv.addEventListener('wheel',e=>{if(Math.abs(e.deltaX)>Math.abs(e.deltaY)){e.preventDefault();touched=true;target+=e.deltaX/420;clearTimeout(cv.w);cv.w=setTimeout(()=>target=Math.round(target),140)}},{passive:false});
+ cv.onkeydown=e=>{if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1)};
+ const ring=$('ring');
+ (function loop(now){requestAnimationFrame(loop);const dt=Math.min(.05,(now-last)/1000||0);last=now;
+  if(!touched&&!still&&vis&&(idle+=dt)>2.6){idle=0;target+=1}
+  pos=still&&!drag?target:pos+(target-pos)*(1-Math.exp(-dt*5.5));setActive(mod(Math.round(pos)));if(!vis)return;
+  sx+=(mx-sx)*.06;sy+=(my-sy)*.06;const T=still?0:now/1000,sc=scrollY/H,sp=target-pos;
+  cans.forEach((c,i)=>{let d=mod(i-pos+N/2)-N/2;const a=Math.abs(d),near=Math.max(0,1-a);
+   c.position.set(d*gap,.02-a*a*.07+Math.sin(T*1.1+i*1.7)*.045+near*.02+sc*.9*(1+a*.4),-a*.75);
+   c.rotation.z=-d*.13-.06+Math.sin(T*.8+i)*.02-sp*.1;c.rotation.x=.06+sy*.22;
+   c.sp.rotation.y=-Math.PI/2+d*(Math.PI-.42)+sx*.7+sc*2.4+Math.sin(T*.6+i)*.08;c.scale.setScalar(.92+near*.2)});
+  ring.style.transform=`rotate(${-pos*30-T*2}deg)`;R.render(S,C)})(last)}
+Promise.race([Promise.all([document.fonts.load('60px Shrikhand'),document.fonts.load('700 46px Figtree')]),new Promise(r=>setTimeout(r,2500))]).catch(()=>{}).then(start);
+}
+</script>
+</body>
+</html>
